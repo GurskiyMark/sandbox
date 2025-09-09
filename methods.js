@@ -2,6 +2,11 @@
 
 
 /* 
+Совет: главное — регулярно практиковаться с этими методами:
+ push, pop, shift, unshift, splice, slice, map, filter, 
+ reduce, find, includes, indexOf, forEach и spread. 
+ После регулярного применения они становятся автоматом.
+
     ➡️ что возвращает (результат выполнения метода)
     ⚙️ побочный эффект (что происходит с массивом) 
 */
@@ -34,7 +39,7 @@ arr.with(index, value)           // возвращает новый массив
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 arr.concat(array2, array3, ...)  // объединяет массивы                         ➡️ новый массив
 arr.slice(start, end)            // возвращает часть массива                   ➡️ новый массив
-arr.map((element, index, array) => { /* возвращает новый элемент */ }) //      ➡️ новый массив
+arr.map((element, index, array) => { /* возвращает новый элемент */ }) //      ➡️ новый массив той же длины, ⚙️ не мутирует исходный, 💡 **обязателен только element**, index — текущий индекс (необязателен), array — сам массив (необязателен), 💡 возвращаемое значение станет новым элементом
 arr.filter((element, index, array) => { /* возвращает true/false */ }) //      ➡️ новый массив
 arr.flat(depth)                  // уплощает массив                            ➡️ новый массив
 arr.flatMap((element, index, array) => { /* возвращает массив */ }) //         ➡️ новый массив
@@ -51,7 +56,7 @@ arr.includes(searchElement, fromIndex)  // проверяет наличие э�
 arr.indexOf(searchElement, fromIndex)   // ищет индекс элемента                  ➡️ индекс | -1, ⚙️ не мутирует массив, NaN не находит;    💡**обязателен только searchElement**, fromIndex – с какого индекса начинать поиск, необязательный
 arr.some((element, index, array) => { /* возвращает true/false */ })          // ➡️ true/false
 arr.every((element, index, array) => { /* возвращает true/false */ })         // ➡️ true/false
-arr.reduce((accumulator, element, index, array) => { }, initialValue)         // ➡️ любое значение (аккумулятор)
+arr.reduce((accumulator, element, index, array) => { }, initialValue)         // ➡️ любое значение (аккумулятор) ⚙️ acc и el обязательны 💡 accumulator — "сумматор", хранит промежуточный результат, 💡 element — текущий элемент массива, index — индекс текущего элемента (необязателен), array — сам массив (необязателен) 💡💡💡 initialValue — стартовое значение аккумулятора (лучше указывать, иначе возьмётся arr[0])   
 arr.reduceRight((accumulator, element, index, array) => { }, initialValue)    // ➡️ любое значение (аккумулятор)
 arr.join(separator)                                                           // ➡️ строка
 arr.at(index)                                                                 // ➡️ элемент | undefined
